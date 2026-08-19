@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dl7awhukto0fy"]
+
+[ext_resource type="Texture2D" uid="uid://b77gyw0pb7g38" path="res://Assets/Sprites/portal.png" id="1_5dyuv"]
+[ext_resource type="Script" uid="uid://cjtt3qgr2h0mu" path="res://Assets/Scripts/portal.gd" id="1_pgr3w"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3xd07"]
+radius = 9.0
+
+[node name="Portal" type="Area2D" unique_id=2087091951 node_paths=PackedStringArray("sprite") groups=["portals"]]
+collision_layer = 65536
+script = ExtResource("1_pgr3w")
+sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=144286496]
+z_index = -10
+texture = ExtResource("1_5dyuv")
+region_enabled = true
+region_rect = Rect2(0, 0, 22, 22)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=471276946]
+shape = SubResource("CircleShape2D_3xd07")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

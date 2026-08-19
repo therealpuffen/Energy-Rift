@@ -1,0 +1,174 @@
+[gd_scene format=3 uid="uid://ce8tog3cdj0h2"]
+
+[ext_resource type="Texture2D" uid="uid://edm0iylamcas" path="res://Assets/Menu/Energy_Rift_Bg2.png" id="1_wt55d"]
+[ext_resource type="FontFile" uid="uid://cboapoje3hcce" path="res://Assets/Fonts/Kenney Future.ttf" id="2_qern6"]
+[ext_resource type="Script" uid="uid://cv444cpupserr" path="res://Assets/Scripts/start_button.gd" id="3_yp7pe"]
+[ext_resource type="Script" uid="uid://dmh3rloi666jb" path="res://Assets/Scripts/options_button.gd" id="4_fksvp"]
+[ext_resource type="AudioStream" uid="uid://lt0hw6mcfdl6" path="res://Assets/Music/mfcc-retro-arcade-game-music-297305.mp3" id="5_jart8"]
+[ext_resource type="AudioStream" uid="uid://bkd66wejc0dwt" path="res://Assets/Music/0816.MP3" id="6_p2txh"]
+[ext_resource type="PackedScene" uid="uid://pxo2hj73wqvg" path="res://Assets/Scenes/Areas/area_4.tscn" id="7_d4qmh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h7a2f"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qoqlk"]
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eiy7p"]
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3fnrj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7r1g0"]
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cqjrg"]
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rnncn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fimr5"]
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u7cqb"]
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_afec1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_31qfy"]
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qie43"]
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_61cf8"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3xd07"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(400, 200, 0)
+gravity = Vector3(0, 0, 0)
+scale_max = 6.0
+color = Color(0.78441954, 0.9995149, 0.879216, 0.74509805)
+
+[node name="MainMenu" type="Control" unique_id=21115419 groups=["menu"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=280627168]
+propagate_maximum_size = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="menubg" type="TextureRect" parent="Panel" unique_id=54132055]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_wt55d")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1789774935]
+layout_mode = 1
+offset_left = 167.0
+offset_top = 220.0
+offset_right = 441.0
+offset_bottom = 456.0
+alignment = 1
+
+[node name="StartButton" type="Button" parent="Panel/VBoxContainer" unique_id=2093406972 node_paths=PackedStringArray("button_click", "mainmenu")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.02745098, 0.9882353, 0.9372549, 1)
+theme_override_colors/font_focus_color = Color(0.003921569, 0.5529412, 0.52156866, 1)
+theme_override_colors/font_pressed_color = Color(1.4824272e-05, 0.9637026, 0.90905076, 1)
+theme_override_colors/font_hover_color = Color(0.0026126334, 0.55193377, 0.5217456, 1)
+theme_override_fonts/font = ExtResource("2_qern6")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_h7a2f")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_qoqlk")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_eiy7p")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3fnrj")
+text = "START GAME"
+alignment = 0
+script = ExtResource("3_yp7pe")
+button_click = NodePath("../../../ButtonClick")
+mainmenu = NodePath("../../..")
+
+[node name="OptionsButton" type="Button" parent="Panel/VBoxContainer" unique_id=2126729406 node_paths=PackedStringArray("options_menu")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.02745098, 0.9882353, 0.9372549, 1)
+theme_override_colors/font_focus_color = Color(0.003921569, 0.5529412, 0.52156866, 1)
+theme_override_colors/font_pressed_color = Color(0, 0.9647059, 0.9098039, 1)
+theme_override_colors/font_hover_color = Color(0.003921569, 0.5529412, 0.52156866, 1)
+theme_override_fonts/font = ExtResource("2_qern6")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_h7a2f")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_7r1g0")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_cqjrg")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_rnncn")
+text = "OPTIONS"
+alignment = 0
+script = ExtResource("4_fksvp")
+options_menu = NodePath("../../../OptionsMenu")
+
+[node name="CreditsButton" type="Button" parent="Panel/VBoxContainer" unique_id=439516969]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.02745098, 0.9882353, 0.9372549, 1)
+theme_override_colors/font_focus_color = Color(0.003921569, 0.5529412, 0.52156866, 1)
+theme_override_colors/font_pressed_color = Color(0, 0.9647059, 0.9098039, 1)
+theme_override_colors/font_hover_color = Color(0.003921569, 0.5529412, 0.52156866, 1)
+theme_override_fonts/font = ExtResource("2_qern6")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_h7a2f")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_fimr5")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_u7cqb")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_afec1")
+text = "CREDITS"
+alignment = 0
+
+[node name="QuitButton" type="Button" parent="Panel/VBoxContainer" unique_id=1237235798]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.02745098, 0.9882353, 0.9372549, 1)
+theme_override_colors/font_focus_color = Color(0.003921569, 0.5529412, 0.52156866, 1)
+theme_override_colors/font_pressed_color = Color(0, 0.9647059, 0.9098039, 1)
+theme_override_colors/font_hover_color = Color(0.003921569, 0.5529412, 0.52156866, 1)
+theme_override_fonts/font = ExtResource("2_qern6")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_h7a2f")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_31qfy")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_qie43")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_61cf8")
+text = "QUIT"
+alignment = 0
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=831623159]
+position = Vector2(401, 198)
+process_material = SubResource("ParticleProcessMaterial_3xd07")
+
+[node name="MainMenuMusic" type="AudioStreamPlayer2D" parent="." unique_id=244747410]
+stream = ExtResource("5_jart8")
+volume_db = -10.0
+autoplay = true
+bus = &"Music"
+parameters/looping = true
+
+[node name="ButtonClick" type="AudioStreamPlayer2D" parent="." unique_id=3738895]
+stream = ExtResource("6_p2txh")
+bus = &"SFX"
+
+[node name="OptionsMenu" parent="." unique_id=1075983619 instance=ExtResource("7_d4qmh")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="Panel/VBoxContainer/StartButton" to="Panel/VBoxContainer/StartButton" method="_on_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/OptionsButton" to="Panel/VBoxContainer/OptionsButton" method="_on_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/QuitButton" to="Panel/VBoxContainer/StartButton" method="_on_quit_button_pressed"]

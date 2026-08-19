@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://pxo2hj73wqvg"]
+
+[ext_resource type="Texture2D" uid="uid://btxox0uh7pasq" path="res://Assets/Menu/Options_Bg.png" id="1_o4i0f"]
+[ext_resource type="Texture2D" uid="uid://cbc3ypsstsqwc" path="res://Assets/Sprites/purple/panel-1.png" id="2_0jig4"]
+[ext_resource type="FontFile" uid="uid://cboapoje3hcce" path="res://Assets/Fonts/Kenney Future.ttf" id="3_ekpgv"]
+[ext_resource type="Script" uid="uid://bp002pqmhnp2i" path="res://Assets/Scripts/back_button.gd" id="4_ptgf2"]
+[ext_resource type="AudioStream" uid="uid://lt0hw6mcfdl6" path="res://Assets/Music/mfcc-retro-arcade-game-music-297305.mp3" id="5_gsglo"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h7a2f"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_31qfy"]
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qie43"]
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_61cf8"]
+
+[node name="OptionsMenu" type="Control" unique_id=21115419]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=244099736]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=54132055]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_o4i0f")
+expand_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="Panel" unique_id=1511404978]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -511.0
+offset_top = -278.5
+offset_right = 556.0
+offset_bottom = 294.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_0jig4")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/TextureRect2" unique_id=934478691]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 95.0
+offset_top = -135.5
+offset_right = -101.0
+offset_bottom = -85.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Panel/TextureRect2/HBoxContainer" unique_id=1597706412]
+custom_maximum_size = Vector2(190, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("3_ekpgv")
+theme_override_font_sizes/normal_font_size = 32
+text = "Volume:"
+
+[node name="HSlider" type="HSlider" parent="Panel/TextureRect2/HBoxContainer" unique_id=397689204]
+custom_maximum_size = Vector2(700, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+value = 50.0
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Panel/TextureRect2" unique_id=257513337]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 95.0
+offset_top = -60.5
+offset_right = -101.0
+offset_bottom = -10.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Panel/TextureRect2/HBoxContainer2" unique_id=1104764790]
+custom_maximum_size = Vector2(190, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("3_ekpgv")
+theme_override_font_sizes/normal_font_size = 32
+text = "Music:"
+
+[node name="HSlider" type="HSlider" parent="Panel/TextureRect2/HBoxContainer2" unique_id=715966035]
+custom_maximum_size = Vector2(700, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+value = 50.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/TextureRect2" unique_id=1789774935]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 25.0
+offset_right = 195.0
+offset_bottom = 160.0
+alignment = 1
+
+[node name="BackButton" type="Button" parent="Panel/TextureRect2/VBoxContainer" unique_id=1237235798 node_paths=PackedStringArray("backbutton")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.02745098, 0.9882353, 0.9372549, 1)
+theme_override_colors/font_focus_color = Color(0.003921569, 0.5529412, 0.52156866, 1)
+theme_override_colors/font_pressed_color = Color(0, 0.9647059, 0.9098039, 1)
+theme_override_colors/font_hover_color = Color(0.003921569, 0.5529412, 0.52156866, 1)
+theme_override_fonts/font = ExtResource("3_ekpgv")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_h7a2f")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_31qfy")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_qie43")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_61cf8")
+text = "BACK"
+script = ExtResource("4_ptgf2")
+backbutton = NodePath("../../../..")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1352371270]
+stream = ExtResource("5_gsglo")
+volume_db = -10.0
+parameters/looping = true
+
+[connection signal="pressed" from="Panel/TextureRect2/VBoxContainer/BackButton" to="Panel/TextureRect2/VBoxContainer/BackButton" method="_on_pressed"]
